@@ -178,12 +178,10 @@ impl Spacecraft {
                     self_identifying,
                     ..
                 } => {
-                    if !self_identifying {
-                        if *day_length == 0 {
-                            return Err(Error::Invalid(format!(
-                                "timecode config {key} requires at least day length and epoch"
-                            )));
-                        }
+                    if !self_identifying && *day_length == 0 {
+                        return Err(Error::Invalid(format!(
+                            "timecode config {key} requires at least day length and epoch"
+                        )));
                     }
                 }
                 TimecodeConfig::CUC {
@@ -191,12 +189,10 @@ impl Spacecraft {
                     self_identifying,
                     ..
                 } => {
-                    if !self_identifying {
-                        if *basic_length == 0 {
-                            return Err(Error::Invalid(format!(
-                                "timecode config {key} requires at least basic length and epoch"
-                            )));
-                        }
+                    if !self_identifying && *basic_length == 0 {
+                        return Err(Error::Invalid(format!(
+                            "timecode config {key} requires at least basic length and epoch"
+                        )));
                     }
                 }
             }
@@ -209,7 +205,7 @@ impl Spacecraft {
             let Some(tcname) = &apid.timecode else {
                 continue;
             };
-            if self.timecodes.get(tcname).is_none() {
+            if !self.timecodes.contains_key(tcname) {
                 return Err(Error::Invalid(format!(
                     "apid index {i} references unconfigured timecode {tcname}"
                 )));
