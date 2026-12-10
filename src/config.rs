@@ -126,6 +126,8 @@ pub enum TimecodeConfig {
         submillis_length: usize,
         #[cfg_attr(feature = "serde", serde(rename = "selfIdentifying", default))]
         self_identifying: bool,
+        #[cfg_attr(feature = "serde", serde(default))]
+        offset: usize,
     },
     CUC {
         epoch: String,
@@ -137,6 +139,8 @@ pub enum TimecodeConfig {
         fine_nanos: u32,
         #[cfg_attr(feature = "serde", serde(rename = "selfIdentifying", default))]
         self_identifying: bool,
+        #[cfg_attr(feature = "serde", serde(default))]
+        offset: usize,
     },
 }
 
